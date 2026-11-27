@@ -1,4 +1,4 @@
-<!-- Version 1.1.0-->
+<!-- Version 1.1.1-->
 
 <!DOCTYPE html>
 <html>
@@ -116,7 +116,11 @@
                     return formatTime(number - 12);
                 } else {
                     amORpm.textContent = "AM";
-                    return formatTime(number);
+                    if (number === 0) {
+                        return formatTime(number + 12)
+                    } else {
+                        return formatTime(number);
+                    }
                 }
             }
         </script>
